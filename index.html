@@ -46,8 +46,8 @@ nav a{text-decoration:none;margin-right:22px}nav a:last-child{margin-right:0}
 .item small{display:block}
 .arte{aspect-ratio:4/5;overflow:hidden;border-radius:4px;position:relative}
 .reels .arte{aspect-ratio:9/16}
-.arte>img,.arte>svg{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .4s}
-.item:hover .arte>img,.item:hover .arte>svg{opacity:.85}
+.arte>img,.arte>svg,.arte>video{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .4s}
+.item:hover .arte>img,.item:hover .arte>svg,.item:hover .arte>video{opacity:.85}
 .play{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border:1px solid var(--creme);border-radius:50%;display:grid;place-items:center;color:var(--creme);background:#2d3c50aa;padding-left:3px;font-size:.8rem}
 .faixa{background:var(--marinho);color:var(--creme)}
 .faixa .rot{color:var(--rosa)}
@@ -75,7 +75,7 @@ dialog p{margin:8px 0 18px}
 </style>
 </head>
 <body>
-
+ 
 <nav class="wrap rot"><span class="nome"></span><span><a href="#sobre">Sobre</a><a href="#design">Design</a><a href="#reels">Reels</a><a href="#contato">Contato</a></span></nav>
 <header class="wrap capa sobre" id="sobre"><div class="foto" id="foto"><span>Sua foto aqui</span></div><h1 class="nome"></h1><p id="frase"></p><p class="bio" id="bio"></p><div class="servicos" id="servicos"></div></header>
 <div class="wrap portas">
@@ -92,7 +92,7 @@ dialog p{margin:8px 0 18px}
 </div></section>
 <footer class="contato" id="contato"><div class="wrap"><h2>Vamos conversar?</h2><p class="email" id="email"></p><button class="b" id="copiar">Copiar e-mail</button></div></footer>
 <dialog id="detalhe"><div id="d-tela"></div><h3 id="d-titulo"></h3><p id="d-texto"></p><a id="d-link" target="_blank" rel="noopener">Ver no Instagram</a><button class="b" id="fechar">Fechar</button></dialog>
-
+ 
 <script>
 const INCORPORAR = true;
 /* ========= EDITE SÓ ESTA PARTE ========= */
@@ -115,13 +115,13 @@ const DESIGN = [
 // link: endereço do Reel no Instagram, ou um arquivo .mp4 na mesma pasta
 // imagem: a capa do Reel (ex.: "reel1.jpg")
 const REELS = [
-  {titulo:"Título do reel 1",link:"",imagem:"",texto:"Conte o tema e o que você fez na edição."},
-  {titulo:"Título do reel 2",link:"",imagem:"",texto:"Conte o tema e o que você fez na edição."},
-  {titulo:"Título do reel 3",link:"",imagem:"",texto:"Conte o tema e o que você fez na edição."},
-  {titulo:"Título do reel 4",link:"",imagem:"",texto:"Conte o tema e o que você fez na edição."}
+  {titulo:"Título do reel 1",link:"video1.mp4",imagem:"",texto:"Conte o tema e o que você fez na edição."},
+  {titulo:"Título do reel 2",link:"video2.mp4",imagem:"",texto:"Conte o tema e o que você fez na edição."},
+  {titulo:"Título do reel 3",link:"video3.mp4",imagem:"",texto:"Conte o tema e o que você fez na edição."},
+  {titulo:"Título do reel 4",link:"video4.mp4",imagem:"",texto:"Conte o tema e o que você fez na edição."}
 ];
 /* ======================================= */
-
+ 
 const $ = id => document.getElementById(id);
 const el = (tag,attrs) => Object.assign(document.createElement(tag),attrs);
 document.querySelectorAll(".nome").forEach(n=>n.textContent=PERFIL.nome);
@@ -129,7 +129,7 @@ for (const k of ["frase","bio","email"]) $(k).textContent = PERFIL[k];
 if(PERFIL.foto){ const img=el("img",{alt:"Foto de "+PERFIL.nome}); img.onload=()=>$("foto").replaceChildren(img); img.src=PERFIL.foto; }
 $("intro-reels").textContent = PERFIL.reels;
 PERFIL.servicos.forEach(s=>$("servicos").append(el("span",{textContent:s})));
-
+ 
 const R="#d2a9a7", C="#ece4da", T="#a35d34", M="#2d3c50";
 function desenho(i,alto){
   const h = alto?533:375;
@@ -141,8 +141,17 @@ function desenho(i,alto){
   const t=el("div",{innerHTML:`<svg viewBox="0 0 300 ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="${h}" fill="${d[0]}"/>${d[1]}</svg>`});
   return t.firstChild;
 }
-const capa=(p,i,alto)=> p.imagem ? el("img",{src:p.imagem,alt:p.titulo}) : desenho(i,alto);
-
+const ehVideo = s => /\.(mp4|webm)$/i.test(s||"");
+// sem imagem, a capa é um quadro do próprio vídeo; se o arquivo não existir, fica o desenho
+function capa(p,i,alto){
+  if(p.imagem) return el("img",{src:p.imagem,alt:p.titulo});
+  if(!ehVideo(p.link)) return desenho(i,alto);
+  const v=el("video",{muted:true,playsInline:true,preload:"metadata",tabIndex:-1});
+  v.onerror=()=>v.replaceWith(desenho(i,alto));
+  v.src=p.link+"#t=0.5";
+  return v;
+}
+ 
 function tela(p,i,reel){
   const caixa=el("div",{className:"tela"+(reel?" reel":"")});
   const link=p.link||"";
@@ -150,7 +159,11 @@ function tela(p,i,reel){
   // o Instagram só toca dentro do site depois de publicado na internet
   if(ig && INCORPORAR && location.protocol!=="file:")
     caixa.append(el("iframe",{src:"https://www.instagram.com/reel/"+ig[1]+"/embed",title:p.titulo,allowFullscreen:true}));
-  else if(/\.(mp4|webm)$/i.test(link)) caixa.append(el("video",{src:link,controls:true,playsInline:true,poster:p.imagem||""}));
+  else if(ehVideo(link)){
+    const v=el("video",{controls:true,playsInline:true,poster:p.imagem||""});
+    v.onerror=()=>v.replaceWith(capa({imagem:p.imagem,titulo:p.titulo},i,reel));
+    v.src=link; caixa.append(v);
+  }
   else caixa.append(capa(p,i,reel));
   return caixa;
 }
@@ -181,6 +194,7 @@ $("copiar").onclick=()=>{
   try{ navigator.clipboard.writeText(PERFIL.email).then(()=>$("copiar").textContent="E-mail copiado",selecionar); }catch(e){ selecionar(); }
 };
 </script>
-
+ 
 </body>
 </html>
+ 
