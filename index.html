@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Portfólio de design e vídeo</title>
+<meta name="claude:search" content="Modelo de portfólio em português, sereno e elegante, em azul-marinho, rosa antigo, creme e terracota, com duas áreas separadas: projetos de design e Reels editados. Nomes e projetos são exemplos para substituir.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* layout: capa centrada com duas portas (design | reels), design em creme, reels em marinho */
+:root{--marinho:#2d3c50;--rosa:#d2a9a7;--creme:#ece4da;--terra:#a35d34;--terra-texto:#86491f;
+--titulo:'Cormorant Garamond',Garamond,'Times New Roman',serif;--texto:'Jost','Century Gothic',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--creme);color:var(--marinho);font:300 17px/1.7 var(--texto)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--titulo);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(3.2rem,10vw,6.5rem)}
+h2{font-size:clamp(2.4rem,6vw,3.6rem)}
+h3{font-size:1.55rem}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--terra);outline-offset:4px}
+.rot{font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;font-weight:400}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:24px}
+nav a{text-decoration:none;margin-right:22px}nav a:last-child{margin-right:0}
+.capa{text-align:center;padding-block:64px 56px}
+.capa h1 + p{font-family:var(--titulo);font-style:italic;font-size:1.5rem;color:var(--terra-texto);margin-top:12px}
+.portas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.porta{text-decoration:none;padding:36px 20px;text-align:center;border-radius:200px 200px 4px 4px;transition:transform .5s}
+.porta:hover{transform:translateY(-4px)}
+.porta strong{display:block;font:400 clamp(1.8rem,5vw,2.8rem)/1.1 var(--titulo);margin-top:28px}
+.p-design{background:var(--rosa)}
+.p-reels{background:var(--marinho);color:var(--creme)}
+.secao{padding-block:96px}
+.topo{text-align:center;margin-bottom:48px}
+.topo p{max-width:46ch;margin:12px auto 0}
+.grade{display:grid;gap:48px 28px}
+.design{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reels{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 16px}
+.item{all:unset;cursor:pointer;display:block;text-align:center}
+.item:focus-visible{outline:2px solid var(--rosa);outline-offset:4px}
+.item h3{margin-top:14px}
+.item small{display:block}
+.arte{aspect-ratio:4/5;overflow:hidden;border-radius:4px;position:relative}
+.reels .arte{aspect-ratio:9/16}
+.arte>img,.arte>svg{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .4s}
+.item:hover .arte>img,.item:hover .arte>svg{opacity:.85}
+.play{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border:1px solid var(--creme);border-radius:50%;display:grid;place-items:center;color:var(--creme);background:#2d3c50aa;padding-left:3px;font-size:.8rem}
+.faixa{background:var(--marinho);color:var(--creme)}
+.faixa .rot{color:var(--rosa)}
+.sobre{text-align:center}
+.sobre p.bio{max-width:52ch;margin:20px auto 32px}
+.servicos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.servicos span{border:1px solid var(--terra);color:var(--terra-texto);border-radius:99px;padding:6px 18px}
+.contato{background:var(--rosa);text-align:center;padding-block:72px}
+.email{font:400 clamp(1.3rem,4vw,2rem) var(--titulo);margin:16px 0 20px;overflow-wrap:anywhere}
+button.b{font:400 .95rem var(--texto);letter-spacing:.06em;background:var(--marinho);color:var(--creme);border:0;border-radius:99px;padding:11px 26px;cursor:pointer}
+dialog{width:min(560px,calc(100% - 32px));border:0;border-radius:6px;padding:24px;background:var(--creme);color:var(--marinho);text-align:center}
+dialog::backdrop{background:#1b2532e6}
+dialog h3{margin-top:16px}
+dialog p{margin:8px 0 18px}
+.tela{width:100%;display:grid;place-items:center;background:var(--marinho);color:var(--creme);border-radius:4px;overflow:hidden;aspect-ratio:4/5}
+.tela.reel{aspect-ratio:9/16;width:min(100%,38vh);margin:0 auto}
+.tela>*{grid-area:1/1}
+.tela>iframe,.tela>video,.tela>img,.tela>svg{width:100%;height:100%;min-height:0;border:0;object-fit:contain}
+.tela>iframe{background:#fff}
+#d-link{display:block;margin-bottom:18px}
+@media (max-width:760px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.design{grid-template-columns:minmax(0,1fr)}.secao{padding-block:64px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.porta{transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="wrap rot"><span class="nome"></span><span><a href="#design">Design</a><a href="#reels">Reels</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></span></nav>
+<header class="wrap capa"><h1 class="nome"></h1><p id="frase"></p></header>
+<div class="wrap portas">
+  <a class="porta p-design" href="#design"><span class="rot">Projetos de</span><strong>Design</strong></a>
+  <a class="porta p-reels" href="#reels"><span class="rot">Edição de vídeo</span><strong>Reels</strong></a>
+</div>
+<section class="wrap secao" id="design">
+  <div class="topo"><h2>Design</h2><p>Identidade visual, peças e editorial.</p></div>
+  <div class="grade design" id="g-design"></div>
+</section>
+<section class="faixa" id="reels"><div class="wrap secao">
+  <div class="topo"><span class="rot">Edição de vídeo</span><h2>Reels</h2><p id="intro-reels"></p></div>
+  <div class="grade reels" id="g-reels"></div>
+</div></section>
+<section class="wrap secao sobre" id="sobre"><h2>Sobre mim</h2><p class="bio" id="bio"></p><div class="servicos" id="servicos"></div></section>
+<footer class="contato" id="contato"><div class="wrap"><h2>Vamos conversar?</h2><p class="email" id="email"></p><button class="b" id="copiar">Copiar e-mail</button></div></footer>
+<dialog id="detalhe"><div id="d-tela"></div><h3 id="d-titulo"></h3><p id="d-texto"></p><a id="d-link" target="_blank" rel="noopener">Ver no Instagram</a><button class="b" id="fechar">Fechar</button></dialog>
+
+<script>
+const INCORPORAR = true;
+/* ========= EDITE SÓ ESTA PARTE ========= */
+const PERFIL = {
+  nome: "Seu Nome",
+  frase: "Design e edição de vídeo, com calma e intenção.",
+  reels: "Edição de Reels para o Instagram oficial da Unicamp.",
+  bio: "Este é um texto de exemplo. Conte aqui quem você é, onde estudou, o que gosta de criar e como é o seu processo.",
+  servicos: ["Identidade visual","Design editorial","Edição de Reels","Motion"],
+  email: "seuemail@exemplo.com"
+};
+// imagem: arquivo na mesma pasta (ex.: "projeto1.jpg")
+const DESIGN = [
+  {titulo:"Café Aurora",tipo:"Identidade visual · exemplo",imagem:"",texto:"Descreva o desafio, o que você fez e o resultado."},
+  {titulo:"Revista Maré",tipo:"Editorial · exemplo",imagem:"",texto:"Descreva o desafio, o que você fez e o resultado."},
+  {titulo:"Festival Lume",tipo:"Cartazes · exemplo",imagem:"",texto:"Descreva o desafio, o que você fez e o resultado."},
+  {titulo:"Ateliê Flor",tipo:"Embalagem · exemplo",imagem:"",texto:"Descreva o desafio, o que você fez e o resultado."}
+];
+// link: endereço do Reel no Instagram, ou um arquivo .mp4 na mesma pasta
+// imagem: a capa do Reel (ex.: "reel1.jpg")
+const REELS = [
+  {titulo:"Título do reel 1",link:"",imagem:"",texto:"Conte o tema e o que você fez na edição."},
+  {titulo:"Título do reel 2",link:"",imagem:"",texto:"Conte o tema e o que você fez na edição."},
+  {titulo:"Título do reel 3",link:"",imagem:"",texto:"Conte o tema e o que você fez na edição."},
+  {titulo:"Título do reel 4",link:"",imagem:"",texto:"Conte o tema e o que você fez na edição."}
+];
+/* ======================================= */
+
+const $ = id => document.getElementById(id);
+const el = (tag,attrs) => Object.assign(document.createElement(tag),attrs);
+document.querySelectorAll(".nome").forEach(n=>n.textContent=PERFIL.nome);
+for (const k of ["frase","bio","email"]) $(k).textContent = PERFIL[k];
+$("intro-reels").textContent = PERFIL.reels;
+PERFIL.servicos.forEach(s=>$("servicos").append(el("span",{textContent:s})));
+
+const R="#d2a9a7", C="#ece4da", T="#a35d34", M="#2d3c50";
+function desenho(i,alto){
+  const h = alto?533:375;
+  const d=[
+    ["#ddcfc0",`<path d="M75 ${h}V170a75 75 0 0 1 150 0V${h}z" fill="${T}"/>`],
+    [R,`<circle cx="150" cy="${h/2}" r="80" fill="${C}"/><path d="M0 ${h*.68}q75-40 150 0t150 0V${h}H0z" fill="${M}"/>`],
+    [T,`<circle cx="120" cy="${h/2-30}" r="70" fill="${R}"/><circle cx="175" cy="${h/2+40}" r="70" fill="${C}" opacity=".85"/>`],
+    [alto?C:M,`<rect x="70" y="${h/2-105}" width="160" height="210" rx="80" fill="${R}"/><rect x="110" y="${h/2-50}" width="80" height="120" rx="40" fill="${T}"/>`]][i%4];
+  const t=el("div",{innerHTML:`<svg viewBox="0 0 300 ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="${h}" fill="${d[0]}"/>${d[1]}</svg>`});
+  return t.firstChild;
+}
+const capa=(p,i,alto)=> p.imagem ? el("img",{src:p.imagem,alt:p.titulo}) : desenho(i,alto);
+
+function tela(p,i,reel){
+  const caixa=el("div",{className:"tela"+(reel?" reel":"")});
+  const link=p.link||"";
+  const ig=link.match(/instagram\.com\/(?:[\w.]+\/)?(?:reel|reels|p)\/([\w-]+)/);
+  // o Instagram só toca dentro do site depois de publicado na internet
+  if(ig && INCORPORAR && location.protocol!=="file:")
+    caixa.append(el("iframe",{src:"https://www.instagram.com/reel/"+ig[1]+"/embed",title:p.titulo,allowFullscreen:true}));
+  else if(/\.(mp4|webm)$/i.test(link)) caixa.append(el("video",{src:link,controls:true,playsInline:true,poster:p.imagem||""}));
+  else caixa.append(capa(p,i,reel));
+  return caixa;
+}
+function montar(lista,destino,reel){
+  lista.forEach((p,i)=>{
+    const b=el("button",{className:"item"});
+    const arte=el("div",{className:"arte"}); arte.append(capa(p,i,reel));
+    if(reel) arte.append(el("span",{className:"play",textContent:"▶"}));
+    b.append(arte,el("h3",{textContent:p.titulo}));
+    if(p.tipo) b.append(el("small",{textContent:p.tipo}));
+    b.onclick=()=>{
+      $("d-tela").replaceChildren(tela(p,i,reel));
+      $("d-titulo").textContent=p.titulo; $("d-texto").textContent=p.texto;
+      $("d-link").hidden=!(p.link||"").includes("instagram.com");
+      $("d-link").href=p.link||"#";
+      $("detalhe").showModal();
+    };
+    $(destino).append(b);
+  });
+}
+montar(DESIGN,"g-design",false);
+montar(REELS,"g-reels",true);
+$("fechar").onclick=()=>$("detalhe").close();
+$("detalhe").onclick=e=>{ if(e.target===$("detalhe")) $("detalhe").close(); };
+$("detalhe").onclose=()=>$("d-tela").replaceChildren();
+$("copiar").onclick=()=>{
+  const selecionar=()=>{ getSelection().selectAllChildren($("email")); $("copiar").textContent="Selecionado, copie"; };
+  try{ navigator.clipboard.writeText(PERFIL.email).then(()=>$("copiar").textContent="E-mail copiado",selecionar); }catch(e){ selecionar(); }
+};
+</script>
+
+</body>
+</html>
