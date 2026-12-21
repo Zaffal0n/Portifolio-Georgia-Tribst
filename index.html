@@ -81,7 +81,16 @@ dialog.largo{width:min(960px,calc(100% - 32px))}
 .varios .tela.reel{width:100%}
 @media (max-width:700px){.varios{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.design{grid-template-columns:minmax(0,1fr)}.secao{padding-block:64px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.porta{transition:none}}
+/* efeito ao passar o mouse: sobe um pouco, como as meias-luas */
+.item,nav a{transition:transform .5s}
+.item .arte{transition:box-shadow .5s}
+nav a{display:inline-block}
+@media (hover:hover){
+  .item:hover,.item:focus-visible{transform:translateY(-6px)}
+  .item:hover .arte,.item:focus-visible .arte{box-shadow:0 14px 28px -12px #2d3c5066}
+  nav a:hover,nav a:focus-visible{transform:translateY(-3px)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.porta,.item,nav a,.item .arte{transition:none}.item:hover,nav a:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -117,7 +126,7 @@ const PERFIL = {
 };
 // imagem: arquivo na mesma pasta (ex.: "projeto1.jpg"). O texto aceita <p>, <br>, <b> e <ul><li>.
 const DESIGN = [
-  {titulo:"CTribst Traduções",tipo:"Identidade visual",imagem:"ctribst_branding.png",texto:`<p><b>A Marca</b><br>A CTribst Traduções é uma empresa especializada em traduções técnicas com 18 anos de atuação no mercado, atendendo organizações de diversos segmentos, com foco principal nas áreas de tecnologia/TI e jurídica. Com uma equipe de colaboradores de sólida formação linguística, a empresa oferece soluções completas e personalizadas, que vão desde traduções simples e juramentadas até a criação de glossários, gestão de memórias de tradução e terminologia.</p>
+  {titulo:"CTribst Traduções",tipo:"Identidade visual",imagem:"ctribst.png",texto:`<p><b>A Marca</b><br>A CTribst Traduções é uma empresa especializada em traduções técnicas com 18 anos de atuação no mercado, atendendo organizações de diversos segmentos, com foco principal nas áreas de tecnologia/TI e jurídica. Com uma equipe de colaboradores de sólida formação linguística, a empresa oferece soluções completas e personalizadas, que vão desde traduções simples e juramentadas até a criação de glossários, gestão de memórias de tradução e terminologia.</p>
 <p><b>Objetivo</b><br>Traduzir a maturidade institucional e o rigor técnico da marca em um sistema visual mais moderno, que traga aspectos da <b>tradição editorial, autoridade jurídica e precisão tecnológica</b>. A identidade foi pensada para reforçar a precisão linguística da marca e, também, a utilização de tecnologias cada vez mais contemporâneas.</p>
 <p><b>Construção do logotipo e conceito</b><br>A assinatura visual une um símbolo clássico de escrita à estrutura tipográfica personalizada.</p>
 <ul><li><b>Símbolo:</b> a pena remete a uma caneta e à tradição da escrita, ao ofício da tradução e à precisão documental. Realizada a partir de desenho com vetores dinâmicos e ponta afiada, que sugerem agilidade e fluidez.</li>
