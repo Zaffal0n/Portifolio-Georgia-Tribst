@@ -81,6 +81,33 @@ dialog.largo{width:min(960px,calc(100% - 32px))}
 .varios .tela.reel{width:100%}
 @media (max-width:700px){.varios{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.design{grid-template-columns:minmax(0,1fr)}.secao{padding-block:64px}}
+/* janela de projeto de design: imagem à esquerda, texto à direita, tudo na tela */
+dialog.projeto{width:min(1240px,calc(100% - 32px));padding:20px 24px}
+dialog.projeto[open]{display:grid;grid-template-columns:fit-content(340px) minmax(0,1fr);grid-template-areas:"tela titulo" "tela texto" "tela link" "tela fechar";grid-template-rows:auto 1fr auto auto;column-gap:32px;text-align:left;align-items:start}
+.projeto #d-tela{grid-area:tela}
+.projeto #d-titulo{grid-area:titulo;margin-top:0;padding-right:90px}
+.projeto #d-texto{grid-area:texto;column-count:2;column-gap:28px;font-size:clamp(10.5px,1.62vh,14.5px);line-height:1.45;margin:10px 0 0}
+.projeto #d-texto p{margin:0 0 10px}
+.projeto #d-texto ul{margin:0 0 10px;padding-left:16px}
+.projeto #d-texto li{margin-bottom:4px}
+.projeto #d-link{grid-area:link}
+.projeto .b{position:absolute;top:12px;right:14px;padding:6px 16px;font-size:.8rem}
+.projeto .tela.livre>img{height:calc(100vh - 80px);width:auto;max-width:100%}
+.projeto .tela:not(.livre){width:300px}
+@media (max-width:900px){
+  dialog.projeto[open]{display:block;text-align:center}
+  .projeto #d-texto{column-count:1;font-size:1rem}
+  .projeto .tela.livre>img{height:auto;width:100%}
+  .projeto .tela:not(.livre){width:100%}
+}
+/* janela de reel: primeiro o vídeo inteiro, o texto vem ao rolar */
+.reelmodal{scroll-snap-type:y proximity}
+.reelmodal>#d-tela,.reelmodal>h3{scroll-snap-align:start}
+.reelmodal>#d-texto{min-height:calc(100vh - 220px)}
+.reelmodal>#d-tela{margin-bottom:80px;min-height:calc(100vh - 80px);display:flex;flex-direction:column;justify-content:center}
+.reelmodal #d-tela::after{content:"↓ role para ler";display:block;margin-top:10px;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;opacity:.7}
+.reelmodal .tela.reel{height:min(calc(100vh - 130px),calc((100vw - 80px)*16/9));width:auto;max-width:100%}
+.reelmodal .varios .tela.reel{height:auto;width:100%}
 /* efeito ao passar o mouse: sobe um pouco, como as meias-luas */
 .item,nav a{transition:transform .5s}
 .item .arte{transition:box-shadow .5s}
@@ -215,7 +242,7 @@ function montar(lista,destino,reel){
     if(p.tipo) b.append(el("small",{textContent:p.tipo}));
     b.onclick=()=>{
       $("d-tela").replaceChildren(p.videos?varios(p,i):tela(p,i,reel));
-      $("detalhe").classList.toggle("largo",!!p.videos);
+      $("detalhe").className = reel ? (p.videos ? "largo reelmodal" : "reelmodal") : "projeto";
       $("d-titulo").textContent=p.titulo; $("d-texto").innerHTML=p.texto;
       $("d-link").hidden=!(p.link||"").includes("instagram.com");
       $("d-link").href=p.link||"#";
