@@ -100,14 +100,19 @@ dialog.projeto[open]{display:grid;grid-template-columns:fit-content(340px) minma
   .projeto .tela.livre>img{height:auto;width:100%}
   .projeto .tela:not(.livre){width:100%}
 }
-/* janela de reel: primeiro o vídeo inteiro, o texto vem ao rolar */
-.reelmodal{scroll-snap-type:y proximity}
-.reelmodal>#d-tela,.reelmodal>h3{scroll-snap-align:start}
-.reelmodal>#d-texto{min-height:calc(100vh - 220px)}
-.reelmodal>#d-tela{margin-bottom:80px;min-height:calc(100vh - 80px);display:flex;flex-direction:column;justify-content:center}
-.reelmodal #d-tela::after{content:"↓ role para ler";display:block;margin-top:10px;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;opacity:.7}
-.reelmodal .tela.reel{height:min(calc(100vh - 130px),calc((100vw - 80px)*16/9));width:auto;max-width:100%}
+/* janela de reel: vídeo na tela toda; ao rolar, encaixa no texto */
+#d-corpo{display:contents}
+dialog.reelmodal{width:100%;max-width:100%;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;border-radius:0;scroll-snap-type:y mandatory}
+.reelmodal>#d-tela,.reelmodal>#d-corpo{display:flex;flex-direction:column;align-items:center;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:16px}
+.reelmodal>#d-tela{justify-content:center}
+.reelmodal>#d-corpo{padding:64px max(20px,calc((100% - 680px)/2)) 40px}
+.reelmodal #d-texto{width:100%}
+.reelmodal #d-tela::after{content:"↓ role para ler";margin-top:10px;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;opacity:.7}
+.reelmodal .tela.reel{height:calc(100vh - 80px);height:calc(100dvh - 80px);width:auto;max-width:100%}
+.reelmodal .varios{width:min(100%,calc((100dvh - 80px)*9/4 + 30px))}
 .reelmodal .varios .tela.reel{height:auto;width:100%}
+.reelmodal #fechar{position:fixed;top:12px;right:12px;z-index:2;padding:7px 18px}
+@media (max-width:700px){.reelmodal .varios{width:min(100%,calc((100dvh - 110px)*9/16 + 10px))}}
 /* efeito ao passar o mouse: sobe um pouco, como as meias-luas */
 .item,nav a{transition:transform .5s}
 .item .arte{transition:box-shadow .5s}
@@ -137,7 +142,7 @@ nav a{display:inline-block}
   <div class="grade reels" id="g-reels"></div>
 </div></section>
 <footer class="contato" id="contato"><div class="wrap"><h2>Vamos conversar?</h2><p class="email" id="email"></p><button class="b" id="copiar">Copiar e-mail</button></div></footer>
-<dialog id="detalhe"><div id="d-tela"></div><h3 id="d-titulo"></h3><div id="d-texto"></div><a id="d-link" target="_blank" rel="noopener">Ver no Instagram</a><button class="b" id="fechar">Fechar</button></dialog>
+<dialog id="detalhe"><div id="d-tela"></div><div id="d-corpo"><h3 id="d-titulo"></h3><div id="d-texto"></div><a id="d-link" target="_blank" rel="noopener">Ver no Instagram</a><button class="b" id="fechar">Fechar</button></div></dialog>
 
 <script>
 const INCORPORAR = true;
@@ -167,16 +172,48 @@ const DESIGN = [
 <li><b>Off-white / creme (#F4EAE1):</b> tom neutro quente usado como fundo alternativo, suavizando o contraste e conferindo aspecto editorial sofisticado em peças impressas e digitais.</li>
 <li><b>Azul-escuro / grafite (#121623):</b> cor de apoio de alta densidade, destinada a textos e aplicações que exigem máxima legibilidade e contraste.</li></ul>
 <p><b>Aplicações e desdobramento</b><br>O sistema visual incorpora <b>ícones geométricos de apoio</b> (como elementos de tradução, conexão modular e globo terrestre) aplicados em módulos alternados de azul e laranja. As versões do logotipo permitem flexibilidade sobre fundos claros e escuros, garantindo unidade em todas as versões digitais ou físicas (como cartões e outros itens de papelaria).</p>`},
-  {titulo:"Nome do projeto 2",tipo:"Tipo do projeto · modelo",imagem:"",texto:"Descreva o desafio, o que você fez e o resultado."},
-  {titulo:"Nome do projeto 3",tipo:"Tipo do projeto · modelo",imagem:"",texto:"Descreva o desafio, o que você fez e o resultado."}
+  {titulo:"verenaNR",tipo:"Identidade visual",imagem:"verenaNR.png",texto:`<p><b>A Marca</b><br>A <b>verenaNR</b> é uma plataforma bilíngue de inteligência regulatória que conecta a engenharia internacional à legislação brasileira. Atuando como uma ponte segura entre mercados, a marca traduz a complexidade das Normas Regulamentadoras brasileiras (NR-01 a NR-38) em clareza técnica para fabricantes estrangeiros e engenheiros de segurança.</p>
+<p><b>Objetivo Estratégico</b><br>Desenvolver uma identidade visual capaz de projetar autoridade institucional e confiança global, afastando-se de clichês visuais locais. O sistema equilibra três pilares fundamentais: <b>precisão industrial</b>, <b>rigor normativo</b> e <b>sofisticação tecnológica</b>.</p>
+<p><b>Construção do Logotipo e Conceito</b><br>Desenvolvida vetorialmente no Adobe Illustrator, a assinatura visual parte de uma diretriz direta da cliente: manter a inicial <b>“V”</b> (de Verena) em posição de destaque hierárquico, integrada a elementos de estética tecnológica que configuram a sigla <b>“NR”</b>.</p>
+<ul><li><b>Tratamento técnico:</b> Os traços internos e contornos dos caracteres “NR” foram calibrados para manter a uniformidade da espessura e evitar distorções ópticas em aplicações de diferentes escalas.</li><li><b>Resultado visual:</b> A fusão entre a letra “V” e a geometria tecnológica de “NR” reforça o papel da plataforma como elo entre dados normativos e engenharia aplicada, assegurando legibilidade e pregnância em ambientes digitais e institucionais.</li></ul>
+<p><b>Tipografia e Hierarquia</b><br>O sistema tipográfico faz parte da família <b>Lexend</b>, selecionada por sua construção geométrica precisa, por ser uma fonte sem serifa e por sua fácil legibilidade em dois idiomas (português e inglês):</p>
+<ul><li><b>“verena” (Lexend Giga Bold):</b> traz peso institucional equilibrado e estética moderna.</li><li><b>“NR” (Lexend Giga Black):</b> cria contraste hierárquico imediato, reforçando o peso da sigla técnica.</li><li><b>“regulatory intelligence” (Lexend Giga SemiBold):</b> leitura nítida e, ao mesmo tempo, mais baixa na hierarquia, marcando a frase como subtítulo.</li><li><b>Corpo de Texto (Lexend Regular):</b> aplicada em textos corridos, tabelas e interfaces digitais, mantendo conforto visual e consistência em corpos reduzidos.</li></ul>
+<p><b>Paleta de Cores</b><br>A paleta de cores foi estruturada com foco em contraste acessível, sobriedade corporativa e destaque estratégico:</p>
+<ul><li><b>Azul-Petróleo Profundo (#00141e) e Azul Marinho (#002941):</b> Bases principais da identidade; reforçam autoridade técnica, segurança jurídica e rigor industrial.</li><li><b>Ciano / Azul Tecnológico (#37b0cc):</b> Cor de destaque que traduz o caráter digital, a fluidez de dados e a clareza de navegação da plataforma.</li><li><b>Amarelo Vibrante (#ffd03b):</b> Ponto focal de alto contraste utilizado na sigla “NR” e em detalhes gráficos, remetendo à sinalização de segurança e inteligência normativa.</li><li><b>Azul-Gelo (#e4f3f7):</b> Tom neutro claro responsável pelo respiro visual, organização de fundos e contraste tipográfico em materiais institucionais e digitais.</li></ul>
+<p><b>Aplicações e Desdobramento</b><br>O sistema prevê variações de aplicação sobre fundos claros e escuros, incluindo versão reduzida apenas com o símbolo “V”, garantindo versatilidade e unidade visual e abrindo possibilidades tanto de uso digital quanto de aplicações físicas.</p>`},
+  {titulo:"Geleia Geral",tipo:"Identidade visual",imagem:"gg_branding.png",texto:`<p><b>A Marca</b><br>O <b>Geleia Geral</b> é um podcast focado em discussões sobre a cultura e a música brasileira. O primeiro episódio, <b>“A arte atemporal de Caetano e Gil”</b>, serviu como ponto de partida conceitual para estruturar um sistema visual atemporal e modular, capaz de representar não apenas a estreia, mas também os temas dos episódios seguintes.</p>
+<p><b>Objetivo Estratégico</b><br>Traduzir a pluralidade cultural brasileira em uma linguagem visual vibrante e contemporânea, apoiada na <b>estética do Tropicalismo dos anos 70</b> e no alto impacto cromático, mantendo unidade e reconhecimento rápido em plataformas digitais de áudio e vídeo.</p>
+<p><b>Construção do Logotipo e Conceito</b><br>Desenvolvida vetorialmente no <b>Adobe Illustrator</b>, a marca tem como diferencial central o <b>desenvolvimento autoral</b> da tipografia do logotipo:</p>
+<ul><li><b>Conceito tipográfico:</b> Partindo literalmente da ideia de uma “geleia geral”, cada caractere foi desenhado com anatomias, pesos e terminações distintas, misturando referências psicodélicas, orgânicas e geométricas para simular uma colagem de fontes diferentes que, em conjunto, criam uma unidade coesa com forte identidade brasileira.</li><li><b>Fluxo de produção:</b> Após a construção vetorial da assinatura principal no Illustrator, o desdobramento completo do sistema visual, texturas, mockups e peças de divulgação foi estruturado no <b>Figma</b>.</li></ul>
+<p><b>Tipografia e Hierarquia</b><br>Para equilibrar a alta expressividade do logotipo autoral, a tipografia de apoio prioriza neutralidade e clareza técnica:</p>
+<ul><li><b>Logotipo (Lettering customizado exclusivo):</b> assume o protagonismo visual e carrega o peso conceitual da marca.</li><li><b>Corpo de Texto e Apoio (Poppins Medium):</b> fonte geométrica sem serifa escolhida para garantir contraste hierárquico, leitura limpa em interfaces móveis (como players de áudio e redes sociais) e consistência em materiais editoriais.</li></ul>
+<p><b>Paleta de Cores</b><br>A paleta de cores é guiada pela intensidade tropicalista, combinando tons saturados de alto contraste que permitem múltiplas variações modulares de capa sem perder a assinatura da marca:</p>
+<ul><li><b>Verde Bandeira (#00995E) e Amarelo Solar (#FFC557):</b> Remetem diretamente à brasilidade e à estética cultural dos anos 70, atuando como bases vibrantes de alta energia e reconhecimento imediato.</li><li><b>Azul Royal (#058CD7) e Roxo (#552CB7):</b> Equilibram os tons quentes da paleta, criando contraste cromático dinâmico e profundidade nas composições geométricas de fundo.</li><li><b>Rosa Chiclete (#FB7DA8) e Vermelho-Alaranjado (#FD5A46):</b> Cores de destaque que reforçam a pluralidade visual, a expressividade musical e o caráter psicodélico da identidade.</li><li><b>Preto (#1A1B1F):</b> Cor de ancoragem e alto contraste, essencial para garantir a legibilidade do logotipo autoral e dos textos sobre os fundos saturados.</li><li><b>Branco (#F6F3FE):</b> Tom neutro de apoio responsável pelo respiro visual, organização espacial e equilíbrio em layouts digitais e peças editoriais.</li></ul>
+<p><b>Aplicações e Desdobramento</b><br>O sistema gráfico foi planejado de forma modular para alternar combinações de cores e composições de fundo mantendo a mesma estrutura de grade. As aplicações desenvolvidas incluem:</p>
+<ul><li><b>Capas de episódios</b> adaptadas para <b>Spotify</b> e <b>YouTube</b> (testadas em legibilidade para miniaturas em telas de smartphones).</li><li><b>Materiais de divulgação</b> para Stories do Instagram.</li><li><b>Capa editorial</b> para matéria publicada no <b>Jornal da Unicamp</b>.</li></ul>`}
 ];
 // link: endereço do Reel no Instagram, ou um arquivo .mp4 na mesma pasta
 // imagem: a capa do Reel (ex.: "reel1.jpg")
 const REELS = [
-  {titulo:"Florada de inverno",link:"florada_inverno.mp4",imagem:"",texto:"Projeto de vídeo realizado para mostrar a florada de ipês que florescem ao redor da Unicamp durante o inverno.<br> O vídeo foi uma união de gravações feitas pelo celular e também por drone (gravação realizada por outro profissional especializado).<br> Durante a edição busquei trazer um outro clima, diferente dos vídeos mais institucionais que normalmente fazemos.<br> Esse projeto me permitiu experimentar a edição de uma forma mais livre e muito recompensadora, além de ter trazido ótimos resultados para o instagram da Unicamp, com mais de 160 mil visualizações."},
-  {titulo:"Aula magna Conceição Evaristo",link:"conceicao_evaristo.mp4",imagem:"",texto:"Conte o tema e o que você fez na edição."},
-  {titulo:"Mocidade Unida da Mooca na UNICAMP",link:"mocidade_mooca.mp4",imagem:"",texto:"Conte o tema e o que você fez na edição."},
-  {titulo:"UPA - UNICAMP de Portas Abertas 2025",videos:["upa_humanas.mp4","upa_biologicas.mp4","upa_saude.mp4","upa_exatas.mp4"],imagem:"",texto:"O evento Unicamp de Portas Abertas é anual e buscar chamar escolas de várias cidades e estados para conhecer a Universidade, as áreas e os cursos oferecidos. As redes sociais da Unicamp são o principal meio de divulgação do evento e, em 2025, a Secretaria de Comunicação optou por realizar uma série de vídeos, no qual estudantes de diferentes cursos da Unicamp apresentavam sua respectiva área de conhecimento (Humanidades e Artes, Saúde, Exatas e Biológicas).<br> Realizei a edição dos 4 vídeos, além de ter feito parte da roteirização e gravação das imagens. Ao todo foram 4 semanas de captação e edição (aproximadamente 1 semana por vídeo), nas quais pude trabalhar a montagem de uma forma mais leve e divertida, com o objetivo de serem vídeos cativantes e atrativos, além de informativos."}
+  {titulo:"Florada de inverno",link:"florada_inverno.mp4",imagem:"",texto:`<p><b>Conceito e Objetivo</b><br>O projeto nasceu da proposta de mostrar a atmosfera serena e fotogênica da florada de inverno no campus da Unicamp em um vídeo contemplativo para as redes sociais. Em vez de seguir o ritmo acelerado comum a vídeos curtos, o objetivo editorial foi criar uma "pausa visual" no feed, um conteúdo que valorizasse a paisagem natural do campus e fortalecesse o vínculo afetivo e a memória visual do público com a universidade.</p>
+<p><b>Estrutura Narrativa</b><br>Todo o processo de montagem foi desenvolvido no <b>Adobe Premiere Pro</b>. A primeira etapa consistiu em uma decupagem criteriosa do material bruto, priorizando takes com boa incidência de luz natural, foco preciso e estabilidade de câmera. A partir daí, estruturei a narrativa em uma progressão visual planejada: comecei estabelecendo o contexto com planos abertos da paisagem e, gradualmente, aproximei o olhar do espectador por meio de planos detalhe e closes das flores. Para dar uma entrada mais fluida logo na abertura, utilizei <b>keyframes de movimento</b> na animação inicial, conduzindo o olhar de forma sutil e imersiva para dentro do cenário colorido e natural.</p>
+<p><b>Ritmo, Trilha e Montagem</b><br>O maior desafio foi sustentar a atenção ao longo de todo o Reels usando uma cadência mais pausada. A <b>Valsa das Flores, de Tchaikovsky</b>, serviu como espinha dorsal de toda a montagem: os <b>cortes entre os takes foram planejados para casar exatamente com as batidas da música</b>, criando um fluxo coreografado, elegante e orgânico. Em vez de cortes frenéticos ou transições chamativas, cada take foi ajustado na timeline com tempo de respiro sincronizado à melodia, alternando planos abertos e closes para evitar monotonia visual e manter o espectador imerso do primeiro ao último segundo.</p>
+<p><b>Tratamento de Cor</b><br>Na pós-produção de imagem, realizei um <b>tratamento de cor seletivo em alguns frames</b>, ajustando a saturação de forma equilibrada para destacar os tons de rosa das flores em contraste com a luz mais fria e suave da estação, sem perder a naturalidade e a estética limpa do registro.</p>
+<p><b>Entrega e Resultado</b><br>O resultado final é um Reels vertical (9:16) de <b>1 minuto</b>, com acabamento editorial sofisticado, voltado para retenção orgânica, compartilhamento e valorização da paisagem institucional da Unicamp nas plataformas digitais, rendendo mais de 164 mil visualizações.</p>`},
+  {titulo:"Aula magna Conceição Evaristo",link:"conceicao_evaristo.mp4",imagem:"",texto:`<p><b>Conceito e Objetivo</b><br>O projeto registrou e celebrou a visita de <b>Conceição Evaristo</b> à Unicamp para a realização de uma <b>Aula Magna</b> voltada aos estudantes. Mais do que cobrir o evento, o objetivo editorial foi evidenciar o profundo <b>impacto cultural da escritora</b>, destacar a <b>relevância de sua obra no vestibular da Unicamp</b> e anunciar um marco histórico: ela se tornaria a <b>primeira mulher negra</b> a receber o título de Doutora Honoris Causa pela universidade. Além disso, a visita simbolizou o início de uma importante <b>parceria institucional entre a Unicamp e a Casa Escrevivência</b>.</p>
+<p><b>Decupagem e Estrutura Narrativa</b><br>Todo o processo de edição foi desenvolvido no <b>Adobe Premiere Pro</b>. Na etapa de decupagem, priorizei os momentos mais potentes e simbólicos do encontro, equilibrando a presença e a fala da autora com a reação e o engajamento do público estudantil. A narrativa foi estruturada para conduzir o espectador em uma crescente emocional e informativa: partindo do contexto de sua chegada e importância literária até os dois grandes anúncios (o título honoris causa e a parceria com a Casa Escrevivência), garantindo clareza e peso editorial a cada informação.</p>
+<p><b>Ritmo, Trilha e Montagem</b><br>Pensado para as redes sociais, o ritmo de montagem buscou aliar dinamismo e respeito à grandiosidade da homenagem. Os cortes alternaram planos abertos do auditório com closes expressivos da escritora e da plateia, mantendo a atenção do espectador sem sobrecarregar a narrativa. A edição sonora apoiou-se no áudio captado do evento combinado com uma trilha de fundo obtida gratuitamente pela <b>Biblioteca de Áudio do YouTube</b>, reforçando o tom solene, inspirador e celebrativo do registro.</p>
+<p><b>Entrega e Resultado</b><br>O resultado final é um Reels vertical (9:16) com acabamento editorial refinado, pensado para amplificar o alcance de um momento histórico para a universidade e para a literatura brasileira. Sozinho, o vídeo alcançou <b>305 mil visualizações</b>, consolidando-se como um dos maiores destaques de engajamento e repercussão do portfólio.</p>`},
+  {titulo:"Mocidade Unida da Mooca na UNICAMP",link:"mocidade_mooca.mp4",imagem:"",texto:`<p><b>Conceito e Objetivo</b><br>O projeto registrou a visita da escola de samba <b>Mocidade Unida da Mooca</b> ao campus da Unicamp em 2 de outubro de 2025, evento que marcou o início das comemorações dos <b>60 anos da universidade</b>. Durante a ação, a escola apresentou seu samba-enredo de 2025 com a participação de dançarinos, ritmistas e intérpretes de diferentes alas. O objetivo editorial foi traduzir toda a energia, a diversidade e o simbolismo desse encontro em um vídeo vibrante e comemorativo para as redes sociais.</p>
+<p><b>Decupagem e Estrutura Narrativa</b><br>Toda a edição foi desenvolvida no <b>Adobe Premiere Pro</b>. Na etapa de decupagem, selecionei os takes que melhor capturavam a grandiosidade e a movimentação da apresentação, alternando planos abertos que mostram a presença das diferentes alas com closes expressivos de ritmistas, dançarinos e intérpretes. A narrativa foi estruturada para manter o ritmo envolvente e celebrar o diálogo entre a cultura popular e o ambiente universitário.</p>
+<p><b>Abertura e Animação</b><br>Um dos grandes destaques técnicos da montagem foi a animação inicial, pensada para introduzir o título do vídeo de forma criativa e integrada à cena: o texto surge <b>como se fosse revelado pela própria bandeira da escola</b>. Esse efeito foi construído diretamente no Premiere Pro por meio da combinação de <b>keyframes de movimento</b> e <b>keyframes aplicados na própria máscara da bandeira</b>, garantindo um acompanhamento preciso do tecido em movimento e uma transição orgânica para o restante do vídeo.</p>
+<p><b>Trilha Sonora e Montagem</b><br>Em vez de recorrer a uma música de banco de áudio, a <b>trilha sonora foi construída artesanalmente a partir de vários trechos da própria apresentação ao vivo</b>. Esse trabalho de montagem sonora permitiu preservar a autenticidade da bateria, dos intérpretes e da energia do momento, guiando o ritmo dos cortes e reforçando a imersão de quem assiste ao vídeo.</p>
+<p><b>Entrega e Resultado</b><br>O resultado final é um Reels vertical (9:16) com acabamento dinâmico, pensado para celebrar o marco histórico dos 60 anos da Unicamp e amplificar o alcance da comemoração nas redes sociais, com 40,3 mil visualizações.</p>`},
+  {titulo:"UPA - UNICAMP de Portas Abertas 2025",videos:["upa_humanas.mp4","upa_biologicas.mp4","upa_saude.mp4","upa_exatas.mp4"],imagem:"",texto:`<p><b>Conceito e Objetivo</b><br>O projeto nasceu com o propósito de divulgar e orientar os visitantes da <b>Unicamp de Portas Abertas 2025</b> por meio de uma série de 4 vídeos voltados para as redes sociais. Diferente de uma abordagem contemplativa, o objetivo editorial aqui foi construir conteúdos <b>dinâmicos e informativos</b>, capazes de reter a atenção logo nos primeiros segundos e entregar informações práticas de forma ágil, clara e convidativa para o público jovem e vestibulando.</p>
+<p><b>Decupagem e Estrutura Narrativa</b><br>Todo o processo de montagem foi desenvolvido no <b>Adobe Premiere Pro</b>. A primeira etapa envolveu uma decupagem estratégica do material bruto, priorizando os takes com maior energia, clareza visual e relevância informativa para compor uma série coesa de 4 episódios. A narrativa foi pensada para conduzir o espectador sem ruídos, organizando as informações em blocos rápidos e bem hierarquizados para facilitar a compreensão mesmo em uma rolagem acelerada do feed.</p>
+<p><b>Ritmo, Animação e Montagem</b><br>Para garantir o dinamismo proposto, trabalhei um ritmo ágil de cortes e transições entre planos, apoiado por trilhas sonoras obtidas gratuitamente pela <b>Biblioteca de Áudio do YouTube</b> para dar unidade e energia à série sem perder a clareza das informações. Um dos destaques técnicos da edição foi a criação de <b>animações de mapas</b> construídas diretamente no Premiere Pro por meio de <b>keyframes de movimento e mascaramento</b>. Esse recurso permitiu ilustrar trajetos, pontos de interesse e localizações do campus de maneira visualmente fluida e intuitiva, transformando dados de orientação em elementos gráficos integrados à narrativa.</p>
+<p><b>Tratamento de Cor e Finalização</b><br>Na etapa de pós-produção de imagem, realizei um <b>tratamento de cor seletivo</b> em imagens específicas, equilibrando exposição, contraste e saturação para uniformizar a aparência entre diferentes momentos de captação e manter a identidade visual limpa e coerente ao longo dos 4 vídeos.</p>
+<p><b>Entrega e Resultado</b><br>A série é composta por <b>4 Reels verticais (9:16)</b> com acabamento dinâmico, informativo e alinhado à estética institucional da universidade. Somados, os vídeos alcançaram <b>aproximadamente 308 mil visualizações</b>, consolidando um excelente desempenho de alcance, retenção e utilidade pública para o evento.</p>`}
 ];
 /* ======================================= */
 
@@ -233,6 +270,14 @@ const varios = (p,i) => {
   g.addEventListener("play",e=>g.querySelectorAll("video").forEach(v=>{ if(v!==e.target) v.pause(); }),true);
   return g;
 };
+// no computador, reduz a letra do projeto de design até tudo caber na tela
+function ajustar(){
+  const d=$("detalhe"), t=$("d-texto"); t.style.fontSize="";
+  if(!d.classList.contains("projeto") || innerWidth<=900) return;
+  let f=parseFloat(getComputedStyle(t).fontSize);
+  while(d.scrollHeight>d.clientHeight+1 && f>10){ f-=.25; t.style.fontSize=f+"px"; }
+}
+addEventListener("resize",()=>{ if($("detalhe").open) ajustar(); });
 function montar(lista,destino,reel){
   lista.forEach((p,i)=>{
     const b=el("button",{className:"item"});
@@ -247,6 +292,7 @@ function montar(lista,destino,reel){
       $("d-link").hidden=!(p.link||"").includes("instagram.com");
       $("d-link").href=p.link||"#";
       $("detalhe").showModal();
+      ajustar();
       $("detalhe").scrollTop=0; // texto longo abre no começo
     };
     $(destino).append(b);
@@ -254,6 +300,14 @@ function montar(lista,destino,reel){
 }
 montar(DESIGN,"g-design",false);
 montar(REELS,"g-reels",true);
+// nos reels, um giro da rodinha já leva do vídeo ao texto (e volta)
+$("detalhe").addEventListener("wheel",e=>{
+  const d=$("detalhe"), texto=$("d-corpo").offsetTop;
+  if(!d.classList.contains("reelmodal") || e.ctrlKey || !e.deltaY) return;
+  const desce = e.deltaY>0 && d.scrollTop<texto-2;
+  const sobe = e.deltaY<0 && d.scrollTop>0 && d.scrollTop<=texto+2;
+  if(desce||sobe){ e.preventDefault(); d.scrollTo({top:desce?texto:0,behavior:"smooth"}); }
+},{passive:false});
 $("fechar").onclick=()=>$("detalhe").close();
 $("detalhe").onclick=e=>{ if(e.target===$("detalhe")) $("detalhe").close(); };
 $("detalhe").onclose=()=>$("d-tela").replaceChildren();
