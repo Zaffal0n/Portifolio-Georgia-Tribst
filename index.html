@@ -83,8 +83,8 @@ dialog.largo{width:min(960px,calc(100% - 32px))}
 @media (max-width:700px){.varios{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}.design{grid-template-columns:minmax(0,1fr)}.secao{padding-block:64px}}
 /* janela de projeto de design: imagem à esquerda, texto à direita, tudo na tela */
-dialog.projeto{width:min(1240px,calc(100% - 32px));padding:20px 24px}
-dialog.projeto[open]{display:grid;grid-template-columns:fit-content(340px) minmax(0,1fr);grid-template-areas:"tela titulo" "tela texto" "tela link" "tela fechar";grid-template-rows:auto 1fr auto auto;column-gap:32px;text-align:left;align-items:start}
+dialog.projeto{width:100%;max-width:100%;height:100vh;height:100dvh;max-height:none;margin:0;border-radius:0;padding:24px max(24px,calc((100% - 1400px)/2))}
+dialog.projeto[open]{display:grid;grid-template-columns:fit-content(420px) minmax(0,1fr);grid-template-areas:"tela titulo" "tela texto" "tela link" "tela fechar";grid-template-rows:auto auto auto auto;align-content:center;column-gap:32px;text-align:left;align-items:start}
 .projeto #d-tela{grid-area:tela}
 .projeto #d-titulo{grid-area:titulo;margin-top:0;padding-right:90px}
 .projeto #d-texto{grid-area:texto;column-count:2;column-gap:28px;font-size:clamp(10.5px,1.62vh,14.5px);line-height:1.45;margin:10px 0 0}
@@ -92,8 +92,8 @@ dialog.projeto[open]{display:grid;grid-template-columns:fit-content(340px) minma
 .projeto #d-texto ul{margin:0 0 10px;padding-left:16px}
 .projeto #d-texto li{margin-bottom:4px}
 .projeto #d-link{grid-area:link}
-.projeto .b{position:absolute;top:12px;right:14px;padding:6px 16px;font-size:.8rem}
-.projeto .tela.livre>img{height:calc(100vh - 80px);width:auto;max-width:100%}
+.projeto .b{position:fixed;top:12px;right:14px;z-index:2;padding:6px 16px;font-size:.8rem}
+.projeto .tela.livre>img{height:calc(100vh - 48px);height:calc(100dvh - 48px);object-fit:contain;width:auto;max-width:100%}
 .projeto .tela:not(.livre){width:300px}
 @media (max-width:900px){
   dialog.projeto[open]{display:block;text-align:center}
@@ -151,7 +151,7 @@ const INCORPORAR = true;
 const PERFIL = {
   nome: "Geórgia Tribst de Oliveira",
   foto: "Ge_port.jpeg", // basta colocar um arquivo foto.jpg na mesma pasta
-  frase: "Design e edição de vídeo, com calma e intenção.",
+  frase: "",
   reels: "Edição de Reels para o Instagram oficial da Unicamp.",
   bio: "Meu nome é Geórgia Tribst de Oliveira, sou de São Paulo, mas atualmente moro em Campinas. Sou formada em Comunicação Social - Midialogia pela Universidade Estadual de Campinas. Trabalhei por dois anos com audiovisual voltado para redes sociais, especialmente com edição de vídeos para mídias (Reels, Shorts, TikTok). Comecei a me aprofundar no mundo de ilustração digital e design durante a faculdade e hoje são os meus maiores interesses. Desde sempre adoro ilustrações e qualquer forma de expressão visual que explore a criatividade. Além disso, sou uma grande entusiasta por arte, cinema e televisão.",
   servicos: ["Identidade visual","Social Media","Edição de Vídeo"],
